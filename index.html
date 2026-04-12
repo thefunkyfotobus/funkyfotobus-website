@@ -7,80 +7,107 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
+      --yellow: #e4b533;
       --yellow: #e2b536;
       --cream: #f7f1e7;
       --black: #111111;
       --white: #ffffff;
-      --gray: #efefef;
-      --shadow: 0 16px 40px rgba(0,0,0,0.12);
-      --radius: 24px;
+      --cream: #f6f2e9;
+      --muted: #575757;
+      --line: rgba(0,0,0,0.08);
+      --shadow: 0 18px 45px rgba(0,0,0,0.12);
+      --radius: 22px;
       --max: 1200px;
     }
 
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: 'Montserrat', sans-serif;
-      background: var(--cream);
       color: var(--black);
+      background: var(--cream);
       line-height: 1.6;
+      color: var(--black);
     }
 
-    img {
-      max-width: 100%;
-      display: block;
+    img { max-width: 100%; display: block; }
+    h1, h2 {
+      font-family: 'Baloo 2', cursive;
+      margin: 0 0 20px;
+      line-height: 1;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+    p {
+      line-height: 1.7;
+      margin: 0 0 18px;
     }
 
     .container {
       width: min(calc(100% - 32px), var(--max));
+      width: min(1200px, calc(100% - 32px));
       margin: 0 auto;
     }
 
-    .section {
-      padding: 72px 0;
-    }
+    .section { padding: 72px 0; }
 
     .section-title {
-      font-family: 'Baloo 2', cursive;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-family: 'Baloo 2', system-ui, sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
       line-height: 1;
+      margin: 0 0 22px;
       text-align: center;
-      margin: 0 0 26px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 24px;
+      min-height: 56px;
+      padding: 14px 26px;
       border-radius: 999px;
-      background: var(--black);
-      color: var(--white);
       font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-dark {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--black);
     }
 
     .site-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(226, 181, 54, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(228, 181, 51, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(0,0,0,0.08);
+    header {
+      background: var(--yellow);
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
     }
 
     .nav {
@@ -88,250 +115,235 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
+      align-items: center;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     .brand {
+      font-family: 'Baloo 2', system-ui, sans-serif;
+      font-weight: 800;
       font-family: 'Baloo 2', cursive;
       font-size: 2rem;
+      line-height: 0.9;
       font-weight: 800;
-      line-height: 0.95;
     }
+
+    .brand span { display: block; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
     .nav-links {
       display: flex;
       gap: 22px;
       flex-wrap: wrap;
+    .nav a {
+      color: var(--black);
+      text-decoration: none;
       font-weight: 700;
+      margin-left: 16px;
     }
 
     .hero {
       background: var(--yellow);
-      padding: 56px 0;
+      overflow: hidden;
+      padding: 60px 0;
     }
 
     .hero-grid {
+      min-height: calc(100vh - 78px);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 34px;
+      gap: 30px;
       align-items: center;
+      gap: 28px;
+      padding: 36px 0 24px;
     }
 
     .hero-copy h1 {
-      font-family: 'Baloo 2', cursive;
-      font-size: clamp(3.2rem, 8vw, 6.2rem);
-      line-height: 0.9;
+      font-family: 'Baloo 2', system-ui, sans-serif;
+      font-size: clamp(3rem, 9vw, 7rem);
+      line-height: 0.88;
       margin: 0 0 18px;
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
     }
 
-    .hero-copy p {
-      font-size: 1.08rem;
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 550px;
+    }
+
+    .hero-copy p.lead {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    .hero img {
+      width: 100%;
       max-width: 560px;
-      margin: 0 0 16px;
+      margin: 0 0 26px;
+      display: block;
+      margin: 0 auto;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-top: 24px;
-    }
-
-    .hero-art {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-art img {
-      width: 100%;
-      max-width: 520px;
-      max-height: 520px;
-      object-fit: contain;
-      filter: drop-shadow(0 20px 30px rgba(0,0,0,0.18));
+      margin-top: 20px;
+    .section {
+      padding: 70px 0;
     }
 
     .story-box {
       background: var(--yellow);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      border-radius: 24px;
     }
 
     .story-box img {
       width: 100%;
       height: 100%;
-      min-height: 540px;
       object-fit: cover;
+      min-height: 500px;
     }
 
+    .hero-card {
+      position: relative;
     .story-text {
-      padding: clamp(28px, 4vw, 54px);
+      padding: 40px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      text-align: center;
+      align-items: center;
+      min-height: 560px;
     }
 
-    .story-text h2,
-    .social-box h2,
-    .contact-text h2 {
-      font-family: 'Baloo 2', cursive;
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      line-height: 1;
-      margin: 0 0 20px;
-    }
-
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 8% 6% 12% 8%;
+      background: rgba(255,255,255,0.18);
+      border-radius: 36px;
+      transform: rotate(-4deg);
     .gallery-wrap {
-      background: var(--gray);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow);
+      background: #eeeeee;
+      padding: 24px;
+      border-radius: 24px;
     }
 
-    .gallery-grid {
+    .hero-bus {
+      position: relative;
+      width: min(100%, 560px);
+      filter: drop-shadow(0 24px 35px rgba(0,0,0,0.22));
+      border-radius: 24px;
+    .gallery-main {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .gallery-grid img {
+    .gallery-main img {
       width: 100%;
-      aspect-ratio: 1 / 1;
+      height: 540px;
       object-fit: cover;
-      border-radius: 14px;
-      background: #ddd;
+      border-radius: 12px;
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .story-wrap {
+    .thumbs img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .social-box,
+    .contact-box,
+    footer {
+      background: var(--yellow);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border-radius: 24px;
     }
 
     .social-box {
-      background: var(--yellow);
-      border-radius: var(--radius);
-      padding: 54px 20px;
       text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 18px;
+      padding: 50px 20px;
     }
 
     .social-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 140px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: var(--black);
-      color: var(--white);
+      display: inline-block;
+      margin: 0 14px;
+      font-size: 1.2rem;
       font-weight: 700;
+      color: var(--black);
+      text-decoration: none;
     }
 
     .contact-box {
-      background: var(--yellow);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-radius: var(--radius);
+      min-height: 620px;
       overflow: hidden;
-      box-shadow: var(--shadow);
     }
 
     .contact-text {
-      padding: clamp(28px, 4vw, 54px);
+      padding: 40px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .contact-text p {
-      margin: 0 0 14px;
-      font-size: 1.04rem;
-    }
-
-    .contact-text .contact-links {
-      margin: 10px 0 24px;
-    }
-
-    .contact-text .contact-links p {
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .contact-art {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .contact-art img {
+    .contact-box img {
       width: 100%;
-      max-width: 500px;
-      max-height: 500px;
+      height: 100%;
       object-fit: contain;
-    }
-
-    .site-footer {
+      min-height: 500px;
       background: var(--yellow);
+    }
+
+    footer {
+      margin: 0 16px 16px;
       text-align: center;
-      padding: 30px 16px 38px;
-      margin-top: 24px;
-      border-top: 1px solid rgba(0,0,0,0.08);
+      padding: 30px 20px;
     }
 
-    .site-footer p {
-      margin: 8px 0;
-    }
-
-    @media (max-width: 980px) {
+    @media (max-width: 900px) {
       .hero-grid,
       .story-box,
-      .contact-box {
+      .contact-box,
+      .gallery-main {
         grid-template-columns: 1fr;
       }
 
-      .hero-copy {
-        text-align: center;
+      .thumbs {
+        grid-template-columns: repeat(3, 1fr);
       }
 
-      .hero-copy p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .nav {
-        flex-direction: column;
-        justify-content: center;
-        padding: 14px 0;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .section {
-        padding: 56px 0;
+      .story-box img,
+      .contact-box img,
+      .gallery-main img {
+        height: auto;
+        min-height: auto;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
+
+  <header>
     <div class="container nav">
       <div class="brand">The Funky Foto Bus</div>
-      <nav class="nav-links">
+      <nav>
         <a href="#story">Our Story</a>
         <a href="#gallery">Gallery</a>
         <a href="#social">Social</a>
@@ -341,3 +353,107 @@
   </header>
 
   <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Make Your Event Fun(ky)!</h1>
+        <p>
+          Flora, our bright yellow 1972 VW bus, brings charm, nostalgia, and unforgettable
+          photo moments to weddings, parties, and corporate events.
+        </p>
+        <a class="btn" href="#contact">Book Flora</a>
+      </div>
+      <div>
+        <img src="images/logo-bus.png" alt="The Funky Foto Bus logo">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="container">
+      <div class="story-box">
+        <div>
+          <img src="images/story-bus.jpg" alt="Flora by the water">
+        </div>
+        <div class="story-text">
+          <h2>Our Story</h2>
+          <p>
+            At The Funky Foto Bus, we offer a one-of-a-kind experience with Flora,
+            our bright yellow 1972 VW bus that brings charm, nostalgia, and a whole lot
+            of personality to every event.
+          </p>
+          <p>
+            We specialize in capturing joyful moments at weddings, parties, and corporate
+            events, ensuring your memories are as fun as they are unforgettable.
+          </p>
+          <p>
+            Use Flora as a photo backdrop, flower display, getaway car, or a rolling
+            advertisement that turns heads wherever she goes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2 style="text-align:center; font-size:3rem; margin-bottom:28px;">Funky Moments Gallery</h2>
+      <div class="gallery-wrap">
+        <div class="gallery-main">
+          <img src="images/gallery-1.jpg" alt="Gallery image 1">
+          <img src="images/gallery-2.jpg" alt="Gallery image 2">
+          <img src="images/gallery-3.jpg" alt="Gallery image 3">
+        </div>
+        <div class="thumbs">
+          <img src="images/gallery-1.jpg" alt="Thumbnail 1">
+          <img src="images/gallery-2.jpg" alt="Thumbnail 2">
+          <img src="images/gallery-3.jpg" alt="Thumbnail 3">
+          <img src="images/gallery-4.jpg" alt="Thumbnail 4">
+          <img src="images/gallery-5.jpg" alt="Thumbnail 5">
+          <img src="images/gallery-6.jpg" alt="Thumbnail 6">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="social">
+    <div class="container">
+      <div class="social-box">
+        <h2 style="font-size:3rem;">Connect With Us on Social Media</h2>
+        <div class="social-links">
+          <a href="https://instagram.com/thefunkyfotobus" target="_blank">Instagram</a>
+          <a href="https://tiktok.com/@thefunkyfotobus" target="_blank">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-text">
+          <h2 style="font-size:3rem;">Let us know how to bring the fun(k) to your event!</h2>
+          <p>
+            We love helping couples, families, and brands create a standout experience for
+            weddings, showers, birthday parties, and corporate events.
+          </p>
+          <p><strong>Email:</strong> thefunkyfotobus@gmail.com</p>
+          <p><strong>Instagram:</strong> @thefunkyfotobus</p>
+          <p><strong>TikTok:</strong> @thefunkyfotobus</p>
+          <p>
+            <a class="btn" href="mailto:thefunkyfotobus@gmail.com">Email Us</a>
+          </p>
+        </div>
+        <div>
+          <img src="images/logo-bus.png" alt="The Funky Foto Bus">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>The Funky Foto Bus</strong></p>
+    <p>Copyright © 2026 The Funky Foto Bus - All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
