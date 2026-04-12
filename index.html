@@ -369,5 +369,35 @@
     <p>Copyright © 2026 The Funky Foto Bus - All Rights Reserved.</p>
   </footer>
 
+  <!-- Lightbox -->
+  <div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:999;">
+    <span id="lightboxClose" style="position:absolute;top:20px;right:30px;font-size:40px;color:#fff;cursor:pointer;">&times;</span>
+    <img id="lightboxImg" src="" alt="" style="max-width:90%;max-height:90%;border-radius:12px;">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery-wrap img').forEach(img => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.style.display = 'none';
+      }
+    });
+  </script>
+
 </body>
 </html>
