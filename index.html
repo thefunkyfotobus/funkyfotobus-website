@@ -1,358 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Funky Foto Bus</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <div class="container">
+    <h1>The Funky Foto Bus</h1>
+  </div>
+</header>
 
-  <style>
-    :root {
-      --yellow: #e2b536;
-      --cream: #f7f1e7;
-      --black: #111111;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Montserrat', sans-serif;
-      background: var(--cream);
-      color: var(--black);
-    }
-
-    h1, h2 {
-      font-family: 'Baloo 2', cursive;
-      margin: 0 0 20px;
-      line-height: 1;
-    }
-
-    p {
-      line-height: 1.7;
-      margin: 0 0 18px;
-    }
-
-    .container {
-      width: min(1200px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--black);
-      color: var(--white);
-      padding: 14px 24px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    header {
-      background: var(--yellow);
-      padding: 18px 0;
-      border-bottom: 1px solid rgba(0,0,0,0.1);
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-family: 'Baloo 2', cursive;
-      font-size: 2rem;
-      font-weight: 800;
-    }
-
-    .nav a {
-      color: var(--black);
-      text-decoration: none;
-      font-weight: 700;
-      margin-left: 16px;
-    }
-
-    .hero {
-      background: var(--yellow);
-      padding: 60px 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      align-items: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(3rem, 8vw, 6rem);
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      max-width: 550px;
-    }
-
-    .hero img {
-      width: 100%;
-      max-width: 560px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .section {
-      padding: 70px 0;
-    }
-
-    .story-box {
-      background: var(--yellow);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-      border-radius: 24px;
-    }
-
-    .story-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      min-height: 500px;
-    }
-
-    .story-text {
-      padding: 40px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .gallery-wrap {
-      background: #eeeeee;
-      padding: 24px;
-      border-radius: 24px;
-    }
-
-    .gallery-main {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .gallery-main img {
-      width: 100%;
-      height: 540px;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-
-    .thumbs {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-    }
-
-    .thumbs img {
-      width: 100%;
-      height: 90px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .social-box,
-    .contact-box,
-    footer {
-      background: var(--yellow);
-      border-radius: 24px;
-    }
-
-    .social-box {
-      text-align: center;
-      padding: 50px 20px;
-    }
-
-    .social-links a {
-      display: inline-block;
-      margin: 0 14px;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--black);
-      text-decoration: none;
-    }
-
-    .contact-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-    }
-
-    .contact-text {
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .contact-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      min-height: 500px;
-      background: var(--yellow);
-    }
-
-    footer {
-      margin: 0 16px 16px;
-      text-align: center;
-      padding: 30px 20px;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .story-box,
-      .contact-box,
-      .gallery-main {
-        grid-template-columns: 1fr;
-      }
-
-      .thumbs {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .story-box img,
-      .contact-box img,
-      .gallery-main img {
-        height: auto;
-        min-height: auto;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container nav">
-      <div class="brand">The Funky Foto Bus</div>
-      <nav>
-        <a href="#story">Our Story</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#social">Social</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>Make Your Event Fun(ky)!</h1>
+      <p>Flora brings charm and unforgettable moments to weddings, parties, and corporate events.</p>
+      <p><strong>Call us: 305-725-6822</strong></p>
+      <a class="btn" href="#contact">Book Flora</a>
     </div>
-  </header>
-
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1>Make Your Event Fun(ky)!</h1>
-        <p>
-          Flora, our bright yellow 1972 VW bus, brings charm, nostalgia, and unforgettable
-          photo moments to weddings, parties, and corporate events.
-        </p>
-        <a class="btn" href="#contact">Book Flora</a>
-      </div>
-      <div>
-        <img src="images/logo-bus.png" alt="The Funky Foto Bus logo">
-      </div>
+    <div>
+      <img src="images/logo-bus.png">
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="story">
-    <div class="container">
-      <div class="story-box">
-        <div>
-          <img src="images/story-bus.jpg" alt="Flora by the water">
-        </div>
-        <div class="story-text">
-          <h2>Our Story</h2>
-          <p>
-            At The Funky Foto Bus, we offer a one-of-a-kind experience with Flora,
-            our bright yellow 1972 VW bus that brings charm, nostalgia, and a whole lot
-            of personality to every event.
-          </p>
-          <p>
-            We specialize in capturing joyful moments at weddings, parties, and corporate
-            events, ensuring your memories are as fun as they are unforgettable.
-          </p>
-          <p>
-            Use Flora as a photo backdrop, flower display, getaway car, or a rolling
-            advertisement that turns heads wherever she goes.
-          </p>
-        </div>
-      </div>
+<section class="section story">
+  <div>
+    <img src="images/story-bus.jpg">
+  </div>
+  <div>
+    <h2>Our Story</h2>
+    <p>At The Funky Foto Bus, we offer a one-of-a-kind experience with Flora, our bright yellow 1972 VW bus.</p>
+    <p>Perfect for weddings, parties, and corporate events.</p>
+  </div>
+</section>
+
+<section class="section gallery">
+  <div class="container">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="images/gallery-1.jpg">
+      <img src="images/gallery-2.jpg">
+      <img src="images/gallery-3.jpg">
+      <img src="images/gallery-4.jpg">
+      <img src="images/gallery-5.jpg">
+      <img src="images/gallery-6.jpg">
+      <img src="images/gallery-7.jpg">
+      <img src="images/gallery-8.jpg">
+      <img src="images/gallery-9.jpg">
+      <img src="images/gallery-10.jpg">
+      <img src="images/gallery-11.jpg">
+      <img src="images/gallery-12.jpg">
+      <img src="images/gallery-13.jpg">
+      <img src="images/gallery-14.jpg">
+      <img src="images/gallery-15.jpg">
+      <img src="images/gallery-16.jpg">
+      <img src="images/gallery-17.jpg">
+      <img src="images/gallery-18.jpg">
+      <img src="images/gallery-19.jpg">
+      <img src="images/gallery-20.jpg">
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="gallery">
-    <div class="container">
-      <h2 style="text-align:center; font-size:3rem; margin-bottom:28px;">Funky Moments Gallery</h2>
-      <div class="gallery-wrap">
-        <div class="gallery-main">
-          <img src="images/gallery-1.jpg" alt="Gallery image 1">
-          <img src="images/gallery-2.jpg" alt="Gallery image 2">
-          <img src="images/gallery-3.jpg" alt="Gallery image 3">
-        </div>
-        <div class="thumbs">
-          <img src="images/gallery-1.jpg" alt="Thumbnail 1">
-          <img src="images/gallery-2.jpg" alt="Thumbnail 2">
-          <img src="images/gallery-3.jpg" alt="Thumbnail 3">
-          <img src="images/gallery-4.jpg" alt="Thumbnail 4">
-          <img src="images/gallery-5.jpg" alt="Thumbnail 5">
-          <img src="images/gallery-6.jpg" alt="Thumbnail 6">
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="section contact" id="contact">
+  <div>
+    <h2>Contact Us</h2>
+    <p>Email: thefunkyfotobus@gmail.com</p>
+    <p>Phone: 305-725-6822</p>
+    <a class="btn" href="mailto:thefunkyfotobus@gmail.com">Email Us</a>
+  </div>
+  <div>
+    <img src="images/logo-bus.png">
+  </div>
+</section>
 
-  <section class="section" id="social">
-    <div class="container">
-      <div class="social-box">
-        <h2 style="font-size:3rem;">Connect With Us on Social Media</h2>
-        <div class="social-links">
-          <a href="https://instagram.com/thefunkyfotobus" target="_blank">Instagram</a>
-          <a href="https://tiktok.com/@thefunkyfotobus" target="_blank">TikTok</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <div class="contact-text">
-          <h2 style="font-size:3rem;">Let us know how to bring the fun(k) to your event!</h2>
-          <p>
-            We love helping couples, families, and brands create a standout experience for
-            weddings, showers, birthday parties, and corporate events.
-          </p>
-          <p><strong>Email:</strong> thefunkyfotobus@gmail.com</p>
-          <p><strong>Instagram:</strong> @thefunkyfotobus</p>
-          <p><strong>TikTok:</strong> @thefunkyfotobus</p>
-          <p>
-            <a class="btn" href="mailto:thefunkyfotobus@gmail.com">Email Us</a>
-          </p>
-        </div>
-        <div>
-          <img src="images/logo-bus.png" alt="The Funky Foto Bus">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p><strong>The Funky Foto Bus</strong></p>
-    <p>Copyright © 2026 The Funky Foto Bus - All Rights Reserved.</p>
-  </footer>
+<footer>
+  <p>© 2026 The Funky Foto Bus</p>
+</footer>
 
 </body>
 </html>
