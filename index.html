@@ -1,4 +1,32 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Funky Foto Bus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:Montserrat, sans-serif; background:#f7f1e7; }
+    h1,h2 { font-family:'Baloo 2', cursive; }
+    .container { width:90%; max-width:1200px; margin:auto; }
+    header { background:#e2b536; padding:20px; }
+    .hero { background:#e2b536; padding:60px 0; display:flex; flex-wrap:wrap; align-items:center; }
+    .hero div { flex:1; }
+    .section { padding:60px 0; }
+    .story { display:flex; flex-wrap:wrap; background:#e2b536; }
+    .story img { width:100%; }
+    .story div { flex:1; padding:30px; }
+    .gallery img { width:100%; border-radius:10px; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+    .contact { background:#e2b536; display:flex; flex-wrap:wrap; }
+    .contact div { flex:1; padding:30px; }
+    footer { background:#e2b536; text-align:center; padding:20px; }
+    .btn { background:black; color:white; padding:12px 20px; border-radius:20px; text-decoration:none; }
+  </style>
+</head>
+<body>
+
+<header>
   <div class="container">
     <h1>The Funky Foto Bus</h1>
   </div>
@@ -9,7 +37,7 @@
     <div>
       <h1>Make Your Event Fun(ky)!</h1>
       <p>Flora brings charm and unforgettable moments to weddings, parties, and corporate events.</p>
-      <p><strong>Call us: 305-725-6822</strong></p>
+      <p><strong>Call us: <a href="tel:3057256822">305-725-6822</a></strong></p>
       <a class="btn" href="#contact">Book Flora</a>
     </div>
     <div>
@@ -61,17 +89,6 @@
   <div>
     <h2>Contact Us</h2>
     <p>Email: thefunkyfotobus@gmail.com</p>
-    <p>Phone: 305-725-6822</p>
+    <p>Phone: <a href="tel:3057256822">305-725-6822</a></p>
     <a class="btn" href="mailto:thefunkyfotobus@gmail.com">Email Us</a>
-  </div>
-  <div>
-    <img src="images/logo-bus.png">
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 The Funky Foto Bus</p>
-</footer>
-
-</body>
 </html>
