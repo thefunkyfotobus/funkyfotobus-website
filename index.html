@@ -54,7 +54,7 @@
     }
 
     header {
-      background: var(--yellow);
+      background: var(--black);
       padding: 18px 0;
       border-bottom: 1px solid rgba(0,0,0,0.1);
     }
@@ -71,10 +71,11 @@
       font-family: 'Baloo 2', cursive;
       font-size: 2rem;
       font-weight: 800;
+      color: var(--yellow);
     }
 
     .nav a {
-      color: var(--black);
+      color: var(--yellow);
       text-decoration: none;
       font-weight: 700;
       margin-left: 16px;
@@ -136,7 +137,7 @@
     }
 
     .gallery-wrap {
-      background: #eeeeee;
+      background: var(--yellow);
       padding: 24px;
       border-radius: 24px;
     }
@@ -369,34 +370,105 @@
     <p>Copyright © 2026 The Funky Foto Bus - All Rights Reserved.</p>
   </footer>
 
-  <!-- Lightbox -->
-  <div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:999;">
-    <span id="lightboxClose" style="position:absolute;top:20px;right:30px;font-size:40px;color:#fff;cursor:pointer;">&times;</span>
-    <img id="lightboxImg" src="" alt="" style="max-width:90%;max-height:90%;border-radius:12px;">
+    <!-- Lightbox -->
+  <div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);display:none;align-items:center;justify-content:center;z-index:999;opacity:0;transition:opacity 0.25s ease;">
+    <span id="lightboxClose" style="position:absolute;top:20px;right:30px;font-size:40px;color:#fff;cursor:pointer;z-index:1001;">&times;</span>
+    <span id="lightboxPrev" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:50px;color:#fff;cursor:pointer;user-select:none;z-index:1001;">&#10094;</span>
+    <img id="lightboxImg" src="" alt="" style="max-width:90%;max-height:90%;border-radius:12px;box-shadow:0 10px 35px rgba(0,0,0,0.35);opacity:0;transition:opacity 0.25s ease;">
+    <span id="lightboxNext" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:50px;color:#fff;cursor:pointer;user-select:none;z-index:1001;">&#10095;</span>
+    <div id="lightboxCaption" style="position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,0.35);padding:10px 16px;border-radius:999px;font-size:14px;max-width:80%;text-align:center;"></div>
   </div>
 
   <script>
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const closeBtn = document.getElementById('lightboxClose');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
+    const caption = document.getElementById('lightboxCaption');
+    const galleryImages = Array.from(document.querySelectorAll('.gallery-wrap img'));
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
 
-    document.querySelectorAll('.gallery-wrap img').forEach(img => {
-      img.style.cursor = 'pointer';
-      img.addEventListener('click', () => {
-        lightbox.style.display = 'flex';
-        lightboxImg.src = img.src;
+    function getCaptionText(img, index) {
+      const alt = img.getAttribute('alt') || '';
+      return alt.trim() ? alt : `Photo ${index + 1}`;
+    }
+
+    function showImage(index) {
+      currentIndex = (index + galleryImages.length) % galleryImages.length;
+      lightboxImg.style.opacity = '0';
+      const selected = galleryImages[currentIndex];
+      lightboxImg.src = selected.src;
+      lightboxImg.alt = selected.alt || '';
+      caption.textContent = getCaptionText(selected, currentIndex);
+      requestAnimationFrame(() => {
+        lightboxImg.style.opacity = '1';
       });
+    }
+
+    function openLightbox(index) {
+      lightbox.style.display = 'flex';
+      requestAnimationFrame(() => {
+        lightbox.style.opacity = '1';
+      });
+      showImage(index);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.style.opacity = '0';
+      setTimeout(() => {
+        lightbox.style.display = 'none';
+      }, 250);
+      document.body.style.overflow = '';
+    }
+
+    galleryImages.forEach((img, index) => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => openLightbox(index));
     });
 
-    closeBtn.addEventListener('click', () => {
-      lightbox.style.display = 'none';
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showImage(currentIndex - 1);
     });
+
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showImage(currentIndex + 1);
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
 
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) {
-        lightbox.style.display = 'none';
+        closeLightbox();
       }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.style.display !== 'flex') return;
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const delta = touchEndX - touchStartX;
+      if (Math.abs(delta) < 40) return;
+      if (delta > 0) {
+        showImage(currentIndex - 1);
+      } else {
+        showImage(currentIndex + 1);
+      }
+    }, { passive: true });
   </script>
 
 </body>
