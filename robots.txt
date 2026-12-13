@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /images/originals/
+
+Sitemap: https://thefunkyfotobus.com/sitemap.xml
